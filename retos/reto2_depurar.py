@@ -7,11 +7,14 @@ import os
 import sys
 from difflib import SequenceMatcher
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "herramienta"))
-import configuracion
-from lector_excel import leer_hoja
-from normalizar import es_codigo_fabricante, normalizar_codigo, normalizar_texto, pruebas_reto2
-from utiles import escribir_csv, guardar_texto, tabla_texto
+RAIZ = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+if RAIZ not in sys.path:
+    sys.path.insert(0, RAIZ)
+
+from herramienta import configuracion
+from herramienta.lector_excel import leer_hoja
+from herramienta.normalizar import es_codigo_fabricante, normalizar_codigo, normalizar_texto, pruebas_reto2
+from herramienta.utiles import escribir_csv, guardar_texto, tabla_texto
 
 
 def agrupar_variantes(valores, normalizar):

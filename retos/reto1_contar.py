@@ -8,10 +8,13 @@ import os
 import sys
 import time
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "herramienta"))
-import configuracion
-from lector_excel import leer_hoja
-from utiles import barras_texto, escribir_csv, guardar_texto, tabla_texto
+RAIZ = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+if RAIZ not in sys.path:
+    sys.path.insert(0, RAIZ)
+
+from herramienta import configuracion
+from herramienta.lector_excel import leer_hoja
+from herramienta.utiles import barras_texto, escribir_csv, guardar_texto, tabla_texto
 
 
 def contar_ingenuo(valores):

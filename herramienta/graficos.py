@@ -7,10 +7,15 @@ Si no queréis instalar nada, los retos ya dibujan los gráficos con texto.
 """
 import csv
 import os
+import sys
+
+RAIZ = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+if RAIZ not in sys.path:
+    sys.path.insert(0, RAIZ)
 
 import matplotlib.pyplot as plt
 
-import configuracion
+from herramienta import configuracion
 
 AZUL, NARANJA, GRIS = "#0060AB", "#D9822B", "#C3CCD5"
 

@@ -3,7 +3,7 @@
 Un .xlsx es un archivo ZIP con varios XML dentro. Este módulo lo abre con zipfile y lee
 las celdas con xml.etree. Así no hay que instalar nada ni exportar a CSV a mano.
 
-    from lector_excel import nombres_hojas, leer_hoja
+    from herramienta.lector_excel import nombres_hojas, leer_hoja
     nombres_hojas("datos.xlsx")                  # ['Materiales', 'Cajas', ...]
     filas = leer_hoja("datos.xlsx", "Materiales") # lista de diccionarios, una fila por diccionario
 

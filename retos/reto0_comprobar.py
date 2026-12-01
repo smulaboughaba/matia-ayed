@@ -7,11 +7,13 @@ Desde la raíz del repositorio:
 import os
 import sys
 
-# Los módulos comunes están en la carpeta herramienta/: le decimos a Python que busque también allí.
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "herramienta"))
+# Añadimos la raíz del repositorio para importar los módulos desde el paquete herramienta.
+RAIZ = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+if RAIZ not in sys.path:
+    sys.path.insert(0, RAIZ)
 
-import configuracion
-from lector_excel import leer_hoja, nombres_hojas
+from herramienta import configuracion
+from herramienta.lector_excel import leer_hoja, nombres_hojas
 
 configuracion.comprobar()
 print()

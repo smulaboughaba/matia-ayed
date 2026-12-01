@@ -8,10 +8,13 @@ import csv
 import os
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "herramienta"))
-import configuracion
-from normalizar import codigo_de_nombre, pruebas_reto4
-from utiles import barras_texto, escribir_csv, guardar_texto, tabla_texto
+RAIZ = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+if RAIZ not in sys.path:
+    sys.path.insert(0, RAIZ)
+
+from herramienta import configuracion
+from herramienta.normalizar import codigo_de_nombre, pruebas_reto4
+from herramienta.utiles import barras_texto, escribir_csv, guardar_texto, tabla_texto
 
 RUTA_INVENTARIO = os.path.join(configuracion.RESULTADOS, "inventario.csv")
 EXT_IMAGEN = {"JPG", "JPEG", "PNG"}

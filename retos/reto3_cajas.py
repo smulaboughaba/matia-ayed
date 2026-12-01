@@ -7,11 +7,14 @@ piezas por caja y unidades por material. Anota todas las incidencias.
 import os
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "herramienta"))
-import configuracion
-from lector_excel import leer_hoja, nombres_hojas
-from normalizar import normalizar_codigo, pruebas_reto2
-from utiles import barras_texto, escribir_csv, guardar_texto, tabla_texto
+RAIZ = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+if RAIZ not in sys.path:
+    sys.path.insert(0, RAIZ)
+
+from herramienta import configuracion
+from herramienta.lector_excel import leer_hoja, nombres_hojas
+from herramienta.normalizar import normalizar_codigo, pruebas_reto2
+from herramienta.utiles import barras_texto, escribir_csv, guardar_texto, tabla_texto
 
 
 def construir_indices(materiales):
