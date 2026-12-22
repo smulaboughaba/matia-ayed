@@ -1,8 +1,8 @@
 # Auditoría de Revisión · Grupo 3
 
 **Revisor:** Samuel Mula Boughaba (`smulaboughaba`)  
-**Alcance:** Retos 0, 1, 2 y 3 sobre los datos de ejemplo (`datos_ejemplo/`)  
-**Commits revisados:** `be8df35`, `720d872`, `76c302f`, `848b70a` y `93548c1`
+**Alcance:** Retos 0, 1, 2, 3, 4 y 5 sobre los datos de ejemplo (`datos_ejemplo/`)  
+**Commits revisados:** `be8df35`, `720d872`, `76c302f`, `848b70a`, `93548c1`, `daab6b5`, `4f27409` y `939f1de`
 
 ---
 
@@ -30,7 +30,12 @@ El grupo mantiene dos carpetas de retos:
 | **Reto 3 · Índices (`construir_indices`)** | ✅ Conforme | Implementado en `93548c1` (Gonzalo): bucles explícitos, `strip()` en `id_material`, `normalizar_codigo()` en `codigo_material` y lista por código para detectar referencias ambiguas. |
 | **Reto 3 · Resolución, validación y `assert`** | ✅ Completado | `resolver()`, `cantidad_valida()` y los `assert` adicionales (vacío, referencia ambigua, cantidad negativa y con espacios) quedaban pendientes a propósito para completarlos en el turno del Revisor (Samuel); ya implementados en `retos_resolucion/reto3_cajas.py`. |
 | **Valores esperados (Reto 3)** | ✅ Conforme | `CG-A`: 8 piezas (escrito: 12); `CG-B`: 7 piezas (escrito: 8); `CG-A` repetida en `Cajas`; `CG-B` no declarada en `Cajas`; incidencias: 2 no existen, 2 cantidades no válidas, 2 filas de total, 1 referencia ambigua, 1 código de caja con espacios/minúsculas y 1 línea repetida. |
-| **Retos 4–5 en `retos_resolucion/`** | ⏳ Pendiente (esperado) | Conservan sus `TODO` sin implementar para respetarlos en los siguientes turnos. |
+| **Reto 4 · Inventario Bash y `codigo_de_nombre`** | ✅ Conforme | Completados en `daab6b5` (MAVA): `herramienta/listar_archivos.sh` genera `inventario.csv` (`carpeta,subcarpeta,nombre,base,extension`) y resúmenes en terminal; `codigo_de_nombre()` en `herramienta/normalizar.py` reutiliza `normalizar_codigo()` y pasa `pruebas_reto4()`. |
+| **Reto 4 · Análisis de inventario (`analizar_inventario`)** | ✅ Conforme | Completado en `4f27409` (Gonzalo): bucles explícitos, diferencia de conjuntos `bases_imagen - bases_etiqueta` y viceversa, `assert` de presente, ausente, imagen sin pareja y vacío. |
+| **Valores esperados (Reto 4)** | ✅ Conforme | 22 archivos y 11 imágenes; `QB003R`: 3/3, `QH110R`: 3/2, `QC101R`: 1/2; 2 imágenes sin etiqueta `.txt`, 1 nombre sin patrón y 1 etiqueta sin imagen. |
+| **Reto 5 · Cruce con conjuntos (`cruzar`)** | ✅ Conforme | Completado en `939f1de` (MAVA): operaciones `&` y `-` sobre conjuntos con salida ordenada; `assert` de presente, ausente y vacío superados. |
+| **Valores esperados (Reto 5)** | ✅ Conforme | 17 códigos en tabla, 6 en nombres, 4 en los dos (`QB003R`, `QC101R`, `QF200R`, `QH110R`), 13 solo en tabla, `IMG` y `NB114R` solo en archivos; 8 de 11 imágenes (72,7 %) con código en tabla. |
+| **Reto 6 · Informe con datos reales** | ⏳ Siguiente paso | Pendiente de ejecutar los retos 1–5 con `config_local.py` (datos reales en local) y completar `docs/INFORME_FALLOS_MEJORAS.md` sin identificadores sensibles. |
 
 ---
 
@@ -42,4 +47,7 @@ Comandos ejecutados tras la revisión sobre `config_ejemplo.py`:
 - `python3 retos_resolucion/reto1_contar.py` → `assert` OK, salida conforme a `docs/RETOS.md`
 - `python3 retos_resolucion/reto2_depurar.py` → `assert` OK, salida conforme a `docs/RETOS.md`
 - `python3 retos_resolucion/reto3_cajas.py` → `assert` OK, salida conforme a `docs/RETOS.md`
+- `bash herramienta/listar_archivos.sh datos_ejemplo/dataset_mini resultados/inventario.csv` → OK (22 archivos)
+- `python3 retos_resolucion/reto4_imagenes.py` → `assert` OK, salida conforme a `docs/RETOS.md`
+- `python3 retos_resolucion/reto5_cruzar.py` → `assert` OK, salida conforme a `docs/RETOS.md`
 
