@@ -20,8 +20,12 @@ from retos_resolucion.reto4_imagenes import analizar_inventario, leer_inventario
 
 def cruzar(codigos_tabla, codigos_archivo):
     """Devuelve (en_ambos, solo_tabla, solo_archivos) como listas ordenadas."""
-    # TODO: Con operaciones de conjuntos: & (en los dos) y - (solo en uno). Devolved listas ordenadas.
-    return [], [], []
+    tabla = set(codigos_tabla)
+    archivos = set(codigos_archivo)
+    en_ambos = sorted(tabla & archivos)
+    solo_tabla = sorted(tabla - archivos)
+    solo_archivos = sorted(archivos - tabla)
+    return en_ambos, solo_tabla, solo_archivos
 
 
 def pruebas():
