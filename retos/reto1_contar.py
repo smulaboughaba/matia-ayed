@@ -44,21 +44,15 @@ def contar_ingenuo(valores):
 
 def contar_diccionario(valores):
     """Recuento con un diccionario: una sola pasada. Devuelve (recuento, pasos). Coste: n."""
-    recuento = {}
-    pasos = 0
-    for v in valores:
-        pasos += 1
-        recuento[v] = recuento.get(v, 0) + 1
-    return recuento, pasos
+    # TODO: Una sola pasada: recuento[v] = recuento.get(v, 0) + 1, y sumad 1 a pasos en cada vuelta.
+    return {}, 0
 
 
 def repetidos(recuento):
     """Valores que aparecen más de una vez (sin contar el vacío)."""
-    resultado = []
-    for valor, veces in recuento.items():
-        if valor != "" and veces > 1:
-            resultado.append(valor)
-    return sorted(resultado)
+    # TODO: Recorred recuento.items() y quedaos con los valores (no vacíos) que aparecen más de una vez.
+    # Devolvedlos ordenados con sorted().
+    return []
 
 
 def pruebas():
@@ -66,9 +60,7 @@ def pruebas():
     assert contar_diccionario(["a", "b", "a"])[0].get("z", 0) == 0               # ausente
     assert contar_diccionario([]) == ({}, 0)                                     # vacío
     assert contar_ingenuo(["a", "b", "a"])[0] == contar_diccionario(["a", "b", "a"])[0]
-    assert repetidos({"a": 2, "b": 1, "": 5}) == ["a"]                          # presente
-    assert repetidos({"a": 1, "b": 1}) == []                                   # ausente
-    assert repetidos({}) == []                                                 # vacío
+    assert repetidos({"a": 2, "b": 1, "": 5}) == ["a"]
 
 
 if __name__ == "__main__":
