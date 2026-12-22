@@ -19,9 +19,22 @@ from herramienta.utiles import barras_texto, escribir_csv, guardar_texto, tabla_
 
 def construir_indices(materiales):
     """Dos diccionarios: id -> material y código normalizado -> lista de materiales."""
-    # TODO: Dos diccionarios. por_id[id sin espacios] = material.
-    # por_codigo[código normalizado] = LISTA de materiales (para detectar códigos repetidos).
-    return {}, {}
+    por_id = {}
+    por_codigo = {}
+    for mat in materiales:
+        id_mat = mat["id_material"].strip()
+        if id_mat != "":
+            por_id[id_mat] = mat
+
+        # guardamos lista por si hay codigos repetidos
+        codigo = normalizar_codigo(mat["codigo_material"])
+        if codigo != "":
+            if codigo in por_codigo:
+                por_codigo[codigo].append(mat)
+            else:
+                por_codigo[codigo] = [mat]
+
+    return por_id, por_codigo
 
 
 def resolver(referencia, por_id, por_codigo):
