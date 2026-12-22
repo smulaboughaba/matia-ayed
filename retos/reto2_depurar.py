@@ -19,17 +19,28 @@ from herramienta.utiles import escribir_csv, guardar_texto, tabla_texto
 
 def agrupar_variantes(valores, normalizar):
     """Diccionario forma_normalizada -> conjunto de formas originales distintas."""
-    # TODO: Para cada v: clave = normalizar(v). Si la clave no está en grupos, cread un set() vacío;
-    # después añadid v al conjunto de esa clave.
-    return {}
+    grupos = {}
+    for v in valores:
+        clave = normalizar(v)
+        if clave not in grupos:
+            grupos[clave] = set()
+        grupos[clave].add(v)
+    return grupos
 
 
 def parecidas(textos, umbral=0.85):
     """Parejas de textos distintos que se parecen mucho (posibles erratas).
     Compara todas las parejas: k(k-1)/2 comparaciones. Devuelve (parejas, comparaciones)."""
-    # TODO: Ordenad los textos distintos (sorted(set(textos))) y comparad cada pareja i < j con
-    # SequenceMatcher(None, a, b).ratio(). Contad las comparaciones.
-    return [], 0
+    unicos = sorted(set(textos))
+    parejas = []
+    comparaciones = 0
+    for i in range(len(unicos)):
+        for j in range(i + 1, len(unicos)):
+            comparaciones += 1
+            ratio = SequenceMatcher(None, unicos[i], unicos[j]).ratio()
+            if ratio >= umbral:
+                parejas.append((unicos[i], unicos[j], round(ratio, 2)))
+    return parejas, comparaciones
 
 
 def pruebas():
@@ -38,8 +49,9 @@ def pruebas():
     assert g["PINZA"] == {"PINZA ", "PINZA"}                 # presente, con dos variantes
     assert "BISTURI" not in g                                  # ausente
     assert agrupar_variantes([], normalizar_texto) == {}      # vacío
-    assert parecidas(["BABCOCK", "BABCOK", "PEAN"])[0] == [("BABCOCK", "BABCOK", 0.92)]
-    assert parecidas([]) == ([], 0)
+    assert parecidas(["BABCOCK", "BABCOK", "PEAN"])[0] == [("BABCOCK", "BABCOK", 0.92)]  # presente
+    assert parecidas(["MOSQUITO", "BISTURI"])[0] == []                                   # ausente
+    assert parecidas([]) == ([], 0)                                                      # vacío
 
 
 if __name__ == "__main__":
