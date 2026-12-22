@@ -29,13 +29,54 @@ def leer_inventario(ruta=RUTA_INVENTARIO):
 
 def analizar_inventario(inventario):
     """Recuento de imágenes y etiquetas por código, parejas y problemas de nombre."""
-    # TODO: Para cada archivo a del inventario:
-    #   - imagen: extensión en EXT_IMAGEN y subcarpeta 'images' -> añadid (carpeta, base) a bases_imagen
-    #   - etiqueta: extensión TXT y subcarpeta 'labels' -> añadid (carpeta, base) a bases_etiqueta
-    #   - el resto, ignoradlo
-    #   - codigo_de_nombre(base): si es '', anotad el problema; si no, sumad 1 en su diccionario
-    # Después, con diferencias de conjuntos: imágenes sin etiqueta y etiquetas sin imagen.
-    return {}, {}, {}, []
+    img = {}
+    eti = {}
+    split = {}
+    problemas = []
+    bases_imagen = set()
+    bases_etiqueta = set()
+
+    for a in inventario:
+        carpeta = a["carpeta"]
+        sub = a["subcarpeta"]
+        base = a["base"]
+        ext = a["extension"].upper()
+
+        if sub == "images" and ext in EXT_IMAGEN:
+            bases_imagen.add((carpeta, base))
+            if carpeta in split:
+                split[carpeta] += 1
+            else:
+                split[carpeta] = 1
+
+            cod = codigo_de_nombre(base)
+            if cod == "":
+                problemas.append((carpeta, a["nombre"], "nombre sin patrón"))
+            else:
+                if cod in img:
+                    img[cod] += 1
+                else:
+                    img[cod] = 1
+
+        elif sub == "labels" and ext == "TXT":
+            bases_etiqueta.add((carpeta, base))
+            cod = codigo_de_nombre(base)
+            if cod == "":
+                problemas.append((carpeta, a["nombre"], "nombre sin patrón"))
+            else:
+                if cod in eti:
+                    eti[cod] += 1
+                else:
+                    eti[cod] = 1
+
+    # comprobamos parejas entre imagenes y etiquetas
+    for carpeta, base in sorted(bases_imagen - bases_etiqueta):
+        problemas.append((carpeta, base, "imagen sin etiqueta .txt"))
+
+    for carpeta, base in sorted(bases_etiqueta - bases_imagen):
+        problemas.append((carpeta, base, "etiqueta sin imagen"))
+
+    return img, eti, split, problemas
 
 
 def pruebas():
