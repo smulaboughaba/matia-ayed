@@ -1,7 +1,7 @@
 # Auditoría de Revisión · Grupo 3
 
 **Revisor:** Samuel Mula Boughaba (`smulaboughaba`)  
-**Alcance:** Retos 0, 1, 2, 3, 4 y 5 sobre los datos de ejemplo (`datos_ejemplo/`)  
+**Alcance:** Retos 0, 1, 2, 3, 4 y 5 sobre `datos_ejemplo/` + Reto 6 sobre datos reales (cifras agregadas)  
 **Commits revisados:** `be8df35`, `720d872`, `76c302f`, `848b70a`, `93548c1`, `daab6b5`, `4f27409` y `939f1de`
 
 ---
@@ -35,7 +35,7 @@ El grupo mantiene dos carpetas de retos:
 | **Valores esperados (Reto 4)** | ✅ Conforme | 22 archivos y 11 imágenes; `QB003R`: 3/3, `QH110R`: 3/2, `QC101R`: 1/2; 2 imágenes sin etiqueta `.txt`, 1 nombre sin patrón y 1 etiqueta sin imagen. |
 | **Reto 5 · Cruce con conjuntos (`cruzar`)** | ✅ Conforme | Completado en `939f1de` (MAVA): operaciones `&` y `-` sobre conjuntos con salida ordenada; `assert` de presente, ausente y vacío superados. |
 | **Valores esperados (Reto 5)** | ✅ Conforme | 17 códigos en tabla, 6 en nombres, 4 en los dos (`QB003R`, `QC101R`, `QF200R`, `QH110R`), 13 solo en tabla, `IMG` y `NB114R` solo en archivos; 8 de 11 imágenes (72,7 %) con código en tabla. |
-| **Reto 6 · Informe con datos reales** | ⏳ Siguiente paso | Pendiente de ejecutar los retos 1–5 con `config_local.py` (datos reales en local) y completar `docs/INFORME_FALLOS_MEJORAS.md` sin identificadores sensibles. |
+| **Reto 6 · Informe con datos reales** | ✅ Completado | Ejecutados Retos 0–5 con `config_local.py` (sin subir datos reales ni `resultados/`). Completado `docs/INFORME_FALLOS_MEJORAS.md` exclusivamente con cifras agregadas y anónimas (sin identificadores ni filas del hospital). |
 
 ---
 
