@@ -39,15 +39,22 @@ def construir_indices(materiales):
 
 def resolver(referencia, por_id, por_codigo):
     """Devuelve (material o None, motivo). Prueba primero el id y después el código."""
-    # TODO: 1) ¿Está la referencia (sin espacios) en por_id?  2) Si no, buscad su código normalizado en
-    # por_codigo: 1 candidato -> ese material; varios -> ambigua; ninguno -> no existe.
-    return None, "TODO: resolver sin hacer"
+    ref_id = str(referencia).strip()
+    if ref_id in por_id:
+        return por_id[ref_id], ""
+    codigo = normalizar_codigo(referencia)
+    candidatos = por_codigo.get(codigo, [])
+    if len(candidatos) == 1:
+        return candidatos[0], ""
+    if len(candidatos) > 1:
+        return None, "referencia ambigua (%d materiales)" % len(candidatos)
+    return None, "no existe en Materiales"
 
 
 def cantidad_valida(texto):
     """'2' -> True ; '0', '', '-1', 'uno' -> False."""
-    # TODO: Verdadero solo si, sin espacios, son todo cifras y el número es mayor que 0.
-    return False
+    limpio = str(texto).strip()
+    return limpio.isdigit() and int(limpio) > 0
 
 
 def pruebas():
@@ -57,8 +64,15 @@ def pruebas():
     assert resolver("e1", pi, pc)[0]["id_material"] == "e1"            # por id
     assert resolver("QA002R", pi, pc)[0]["id_material"] == "e2"        # por código normalizado
     assert resolver("QZ999R", pi, pc)[0] is None                       # ausente
+    assert resolver("", pi, pc)[0] is None                             # vacío
+    pi_a, pc_a = construir_indices([
+        {"id_material": "e1", "codigo_material": "QA001R"},
+        {"id_material": "e2", "codigo_material": "qa001r"},
+    ])
+    assert resolver("QA001R", pi_a, pc_a)[0] is None                   # ambigua
     assert construir_indices([]) == ({}, {})                            # vacío
-    assert cantidad_valida("2") and not cantidad_valida("0") and not cantidad_valida("") and not cantidad_valida("uno")
+    assert cantidad_valida("2") and cantidad_valida(" 3 ")
+    assert not cantidad_valida("0") and not cantidad_valida("-1") and not cantidad_valida("") and not cantidad_valida("uno")
 
 
 if __name__ == "__main__":
